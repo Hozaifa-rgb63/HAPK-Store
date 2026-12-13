@@ -3,194 +3,390 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7faf7">
-  <meta name="description" content="A lightweight APK store for older Android devices.">
+  <meta name="theme-color" content="#f7f9f7">
+  <meta name="description" content="HAPK Store — a clean APK collection for older Android devices.">
   <title>HAPK Store</title>
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
   <style>
     :root {
-      --bg: #f6f8f6;
+      --page: #f7f9f7;
       --surface: #ffffff;
-      --text: #17231b;
-      --muted: #718078;
-      --line: #e5ebe6;
-      --green: #16834b;
-      --green-dark: #10683b;
-      --green-soft: #eaf6ee;
-      --shadow: 0 8px 28px rgba(22, 48, 31, .055);
+      --ink: #18231c;
+      --muted: #78847c;
+      --line: #e7ece8;
+      --green: #167548;
+      --green-hover: #105f3a;
+      --green-pale: #edf7f0;
+      --shadow: 0 12px 34px rgba(24, 45, 31, .045);
     }
+
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: Inter, Roboto, "Segoe UI", Arial, sans-serif;
+      background: var(--page);
+      color: var(--ink);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
-    .wrap { width: min(100% - 32px, 900px); margin: 0 auto; }
-    header { padding: 28px 0 22px; }
-    .brand { display: flex; align-items: center; gap: 11px; }
-    .brand-mark {
-      width: 42px; height: 42px; display: grid; place-items: center;
-      border-radius: 13px; background: var(--green); color: white;
-      font-weight: 800; font-size: 19px; letter-spacing: -1px;
+    a { color: inherit; }
+    .container { width: min(100% - 40px, 960px); margin: 0 auto; }
+
+    .topbar {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255,255,255,.88);
     }
-    h1 { margin: 0; font-size: 23px; letter-spacing: -.7px; }
-    .tagline { color: var(--muted); margin: 4px 0 0; font-size: 12px; letter-spacing: .8px; }
-    .hero {
-      background: linear-gradient(135deg, #eaf6ee, #f5faf6);
-      border: 1px solid #dceee1; border-radius: 20px;
-      padding: 23px 22px; margin: 8px 0 23px;
+    .brand {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1;
+      font-weight: 780;
+      letter-spacing: -1.15px;
     }
-    .hero h2 { margin: 0 0 7px; font-size: 21px; letter-spacing: -.5px; }
-    .hero p { margin: 0; color: #5c7063; line-height: 1.55; font-size: 14px; }
-    .section-head { display: flex; justify-content: space-between; align-items: end; margin: 0 0 13px; }
-    .section-head h2 { font-size: 17px; margin: 0; }
-    .count { color: var(--muted); font-size: 12px; }
-    .apps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .app {
-      background: var(--surface); border: 1px solid var(--line);
-      border-radius: 17px; padding: 16px; box-shadow: var(--shadow);
+    .brand span { color: var(--green); }
+    .top-meta {
+      margin-left: auto;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .hero { padding: 54px 0 36px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .eyebrow i { font-size: 13px; }
+    .hero h2 {
+      max-width: 650px;
+      margin: 13px 0 10px;
+      font-size: clamp(29px, 5vw, 43px);
+      line-height: 1.12;
+      letter-spacing: -1.8px;
+      font-weight: 760;
+    }
+    .hero p {
+      max-width: 560px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .catalog-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 4px 0 16px;
+    }
+    .catalog-head h3 {
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: -.35px;
+    }
+    .catalog-head p {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .app-count {
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: #647168;
+      background: #fff;
+      font-size: 11px;
+      font-weight: 650;
+      white-space: nowrap;
+    }
+
+    .app-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .app-card {
+      min-width: 0;
+      padding: 19px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+    .app-card:hover {
+      transform: translateY(-2px);
+      border-color: #d6e4da;
+      box-shadow: 0 15px 38px rgba(24, 45, 31, .075);
+    }
+    .app-main {
+      display: flex;
+      align-items: center;
+      gap: 13px;
       min-width: 0;
     }
-    .app-top { display: flex; align-items: center; gap: 12px; }
     .app-icon {
-      width: 48px; height: 48px; border-radius: 14px; display: grid;
-      place-items: center; flex: 0 0 48px; color: white; font-weight: 800;
-      font-size: 17px; letter-spacing: -.5px;
+      width: 52px;
+      height: 52px;
+      flex: 0 0 52px;
+      display: grid;
+      place-items: center;
+      border-radius: 15px;
+      color: #fff;
+      font-size: 25px;
     }
-    .youtube { background: #e62117; }
-    .instagram { background: linear-gradient(135deg, #7655d9, #e13e83, #f3a23b); }
-    .facebook { background: #1877f2; }
-    .chatgpt { background: #202b27; }
-    .app h3 { margin: 0; font-size: 15px; }
-    .filename { margin: 4px 0 0; color: var(--muted); font-size: 11px; overflow-wrap: anywhere; }
+    .icon-youtube { background: #e62117; }
+    .icon-instagram { background: linear-gradient(145deg, #7c43c9, #d83d82 60%, #f0a13c); }
+    .icon-facebook { background: #1877f2; }
+    .icon-chatgpt { background: #243b32; }
+    .app-title { min-width: 0; }
+    .app-title h4 {
+      overflow: hidden;
+      margin: 0;
+      font-size: 16px;
+      font-weight: 720;
+      letter-spacing: -.25px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .app-title p {
+      overflow: hidden;
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .card-divider { height: 1px; margin: 17px 0 13px; background: #eef1ee; }
+    .details {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 15px;
+    }
     .compat {
-      display: inline-flex; margin: 15px 0 13px; padding: 6px 9px;
-      background: var(--green-soft); color: var(--green-dark);
-      border-radius: 8px; font-size: 11px; font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 700;
     }
-    .download {
-      width: 100%; border: 0; border-radius: 11px; padding: 12px 14px;
-      background: var(--green); color: white; font-size: 13px;
-      font-weight: 700; cursor: pointer; min-height: 42px;
-      display: flex; justify-content: center; align-items: center; gap: 9px;
-      text-decoration: none; transition: background .15s ease, transform .15s ease;
+    .compat i { font-size: 13px; }
+    .file-type {
+      color: #9aa39d;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .08em;
     }
-    .download:active { transform: scale(.985); background: var(--green-dark); }
-    .download[aria-disabled="true"] { opacity: .75; pointer-events: none; }
+    .download-btn {
+      width: 100%;
+      min-height: 43px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--green);
+      color: #fff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .15s ease, transform .15s ease;
+    }
+    .download-btn:hover { background: var(--green-hover); }
+    .download-btn:active { transform: scale(.985); }
+    .download-btn i { font-size: 15px; }
+    .download-btn.is-loading { background: #4c8c6a; pointer-events: none; }
     .spinner {
-      width: 15px; height: 15px; border: 2px solid rgba(255,255,255,.4);
-      border-top-color: white; border-radius: 50%; display: inline-block;
-      animation: spin .7s linear infinite;
+      width: 15px;
+      height: 15px;
+      border: 2px solid rgba(255,255,255,.35);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: rotate .7s linear infinite;
     }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    .note {
-      margin: 18px 0 0; padding: 13px 14px; border: 1px solid var(--line);
-      border-radius: 13px; color: #65736a; background: #fff;
-      font-size: 12px; line-height: 1.55;
+    @keyframes rotate { to { transform: rotate(360deg); } }
+
+    .info-panel {
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+      margin-top: 20px;
+      padding: 15px 16px;
+      border: 1px solid #e3ebe5;
+      border-radius: 13px;
+      background: #fff;
+      color: #68766d;
+      font-size: 12px;
+      line-height: 1.65;
     }
-    footer { padding: 25px 0 30px; color: #89948d; text-align: center; font-size: 11px; }
-    @media (max-width: 520px) {
-      .wrap { width: min(100% - 24px, 900px); }
-      header { padding-top: 21px; }
-      .apps { gap: 9px; }
-      .app { padding: 13px; }
-      .app-icon { width: 42px; height: 42px; flex-basis: 42px; border-radius: 12px; }
-      .hero { padding: 19px 17px; }
-      .hero h2 { font-size: 19px; }
+    .info-panel > i { margin-top: 1px; color: var(--green); font-size: 16px; }
+    .info-panel strong { color: #35443a; }
+    footer {
+      margin-top: 42px;
+      padding: 20px 0 28px;
+      border-top: 1px solid var(--line);
+      color: #98a29b;
+      text-align: center;
+      font-size: 11px;
+    }
+
+    @media (max-width: 600px) {
+      .container { width: min(100% - 28px, 960px); }
+      .topbar { height: 67px; }
+      .brand { font-size: 22px; }
+      .top-meta { font-size: 10px; }
+      .hero { padding: 39px 0 29px; }
+      .hero p { font-size: 14px; }
+      .app-grid { gap: 10px; }
+      .app-card { padding: 14px; border-radius: 14px; }
+      .app-icon { width: 45px; height: 45px; flex-basis: 45px; border-radius: 13px; font-size: 22px; }
+      .app-title h4 { font-size: 14px; }
+      .app-title p { font-size: 10px; }
+      .details { align-items: flex-start; flex-direction: column; gap: 6px; }
+      .download-btn { min-height: 41px; font-size: 12px; }
     }
     @media (max-width: 350px) {
-      .apps { grid-template-columns: 1fr; }
+      .app-grid { grid-template-columns: 1fr; }
+      .details { flex-direction: row; align-items: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+      .spinner { animation-duration: 1.5s; }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div class="brand">
-        <div class="brand-mark">R</div>
+  <header class="topbar">
+    <div class="container" style="display:flex;align-items:center;width:min(100% - 40px,960px)">
+      <h1 class="brand">HAPK <span>Store</span></h1>
+      <div class="top-meta">Android app library</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow"><i class="bi bi-grid-1x2"></i> Simple · Lightweight · Accessible</div>
+      <h2>Discover apps for your Android device.</h2>
+      <p>A clean and simple place to find APK downloads. Check compatibility details before installing any application.</p>
+    </section>
+
+    <section aria-labelledby="catalog-title">
+      <div class="catalog-head">
         <div>
-          <h1>HAPK Store</h1>
-          <p class="tagline">ANDROID APPS FOR OLDER DEVICES</p>
+          <h3 id="catalog-title">Available applications</h3>
+          <p>Choose an app to download its APK file.</p>
         </div>
-      </div>
-    </header>
-
-    <main>
-      <section class="hero">
-        <h2>Find apps for your old phone.</h2>
-        <p>A simple, lightweight APK collection. Check the Android version and app details before installing.</p>
-      </section>
-
-      <div class="section-head">
-        <h2>Available apps</h2>
-        <span class="count">4 apps</span>
+        <span class="app-count">04 applications</span>
       </div>
 
-      <section class="apps" aria-label="Available APK downloads">
-        <article class="app">
-          <div class="app-top">
-            <div class="app-icon youtube">▶</div>
-            <div><h3>YouTube</h3><p class="filename">youtube.apk</p></div>
+      <div class="app-grid">
+        <article class="app-card">
+          <div class="app-main">
+            <div class="app-icon icon-youtube"><i class="bi bi-youtube"></i></div>
+            <div class="app-title"><h4>YouTube</h4><p>youtube.apk</p></div>
           </div>
-          <div class="compat">Android 6.0+ compatibility</div>
-          <a class="download" href="youtube.apk" download data-file="youtube.apk">Download APK</a>
+          <div class="card-divider"></div>
+          <div class="details">
+            <span class="compat"><i class="bi bi-check-circle-fill"></i> Android 6.0+ compatibility</span>
+            <span class="file-type">APK FILE</span>
+          </div>
+          <a class="download-btn" href="youtube.apk" download data-name="YouTube">
+            <i class="bi bi-download"></i><span>Download APK</span>
+          </a>
         </article>
 
-        <article class="app">
-          <div class="app-top">
-            <div class="app-icon instagram">◎</div>
-            <div><h3>Instagram</h3><p class="filename">instagram.apk</p></div>
+        <article class="app-card">
+          <div class="app-main">
+            <div class="app-icon icon-instagram"><i class="bi bi-instagram"></i></div>
+            <div class="app-title"><h4>Instagram</h4><p>instagram.apk</p></div>
           </div>
-          <div class="compat">Android 6.0+ compatibility</div>
-          <a class="download" href="instagram.apk" download data-file="instagram.apk">Download APK</a>
+          <div class="card-divider"></div>
+          <div class="details">
+            <span class="compat"><i class="bi bi-check-circle-fill"></i> Android 6.0+ compatibility</span>
+            <span class="file-type">APK FILE</span>
+          </div>
+          <a class="download-btn" href="instagram.apk" download data-name="Instagram">
+            <i class="bi bi-download"></i><span>Download APK</span>
+          </a>
         </article>
 
-        <article class="app">
-          <div class="app-top">
-            <div class="app-icon facebook">f</div>
-            <div><h3>Facebook</h3><p class="filename">facebook.apk</p></div>
+        <article class="app-card">
+          <div class="app-main">
+            <div class="app-icon icon-facebook"><i class="bi bi-facebook"></i></div>
+            <div class="app-title"><h4>Facebook</h4><p>facebook.apk</p></div>
           </div>
-          <div class="compat">Android 6.0+ compatibility</div>
-          <a class="download" href="facebook.apk" download data-file="facebook.apk">Download APK</a>
+          <div class="card-divider"></div>
+          <div class="details">
+            <span class="compat"><i class="bi bi-check-circle-fill"></i> Android 6.0+ compatibility</span>
+            <span class="file-type">APK FILE</span>
+          </div>
+          <a class="download-btn" href="facebook.apk" download data-name="Facebook">
+            <i class="bi bi-download"></i><span>Download APK</span>
+          </a>
         </article>
 
-        <article class="app">
-          <div class="app-top">
-            <div class="app-icon chatgpt">✳</div>
-            <div><h3>ChatGPT</h3><p class="filename">chatgpt.apk</p></div>
+        <article class="app-card">
+          <div class="app-main">
+            <div class="app-icon icon-chatgpt"><i class="bi bi-openai"></i></div>
+            <div class="app-title"><h4>ChatGPT</h4><p>chatgpt.apk</p></div>
           </div>
-          <div class="compat">Android 6.0+ compatibility</div>
-          <a class="download" href="chatgpt.apk" download data-file="chatgpt.apk">Download APK</a>
+          <div class="card-divider"></div>
+          <div class="details">
+            <span class="compat"><i class="bi bi-check-circle-fill"></i> Android 6.0+ compatibility</span>
+            <span class="file-type">APK FILE</span>
+          </div>
+          <a class="download-btn" href="chatgpt.apk" download data-name="ChatGPT">
+            <i class="bi bi-download"></i><span>Download APK</span>
+          </a>
         </article>
-      </section>
-
-      <div class="note">
-        <strong>Compatibility note:</strong> “Android 6.0+” is the store listing target, not an automatic guarantee. Each APK must actually support Android 6 (minimum SDK/API 23 or lower). Test every file on a real Android 6 device before publishing it.
       </div>
-    </main>
+    </section>
 
-    <footer>HAPK Store · Use trusted APK sources and scan files before installing.</footer>
-  </div>
+    <aside class="info-panel">
+      <i class="bi bi-info-circle"></i>
+      <div><strong>Compatibility information</strong><br>
+        Android 6.0+ is the intended compatibility target shown in this store. Actual support depends on each APK's minimum Android version. Only publish files verified to support Android 6.0 (API 23) or lower.
+      </div>
+    </aside>
+  </main>
+
+  <footer class="container">HAPK Store <span aria-hidden="true">·</span> A simple app library for older Android devices</footer>
 
   <script>
-    document.querySelectorAll('.download').forEach(function (button) {
-      button.addEventListener('click', function (event) {
-        var file = button.getAttribute('data-file');
-        // Give the user visible feedback, then let the browser download the APK.
-        button.innerHTML = '<span class="spinner" aria-hidden="true"></span> Preparing download...';
-        button.setAttribute('aria-disabled', 'true');
-        button.setAttribute('aria-label', 'Preparing ' + file);
+    document.querySelectorAll('.download-btn').forEach(function (button) {
+      button.addEventListener('click', function () {
+        var label = button.querySelector('span');
+        var originalText = label.textContent;
+        button.classList.add('is-loading');
+        button.innerHTML = '<span class="spinner" aria-hidden="true"></span><span>Preparing download...</span>';
 
-        // Restore the button if the browser cannot start the download.
+        // The browser starts the file download from the link. This only displays feedback.
         window.setTimeout(function () {
-          button.innerHTML = 'Download APK';
-          button.removeAttribute('aria-disabled');
-          button.removeAttribute('aria-label');
-        }, 3500);
+          button.classList.remove('is-loading');
+          button.innerHTML = '<i class="bi bi-download"></i><span>' + originalText + '</span>';
+        }, 1800);
       });
     });
   </script>
 </body>
-    </html>
-    
+</html>
